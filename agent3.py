@@ -858,17 +858,17 @@ def verificar_estado():
     return {"status": "Servidor de voz activo"}
 
 @app.post("/incoming-call")
-async def incoming_call(request: Request):
+async def handle_incoming_call(request: Request):
     host = request.headers.get("host")
     
     twiml_response = f"""<?xml version="1.0" encoding="UTF-8"?>
-    <Response>
-        <Say language="es-MX">Hola, te escucho. ¿En qué te puedo ayudar?</Say>
-        <Connect>
-            <Stream url="wss://{host}/media-stream" />
-        </Connect>
-    </Response>"""
-    
+<Response>
+    <Say language="es-MX">Hola, te escucho. ¿En qué te puedo ayudar?</Say>
+    <Connect>
+        <Stream url="wss://{host}/media-stream" />
+    </Connect>
+</Response>"""
+
     return HTMLResponse(content=twiml_response, media_type="application/xml")
 
 @app.websocket("/media-stream")
